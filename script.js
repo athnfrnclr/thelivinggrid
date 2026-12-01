@@ -27,13 +27,13 @@ const TRACKS = {
   ]
 };
 
-// İZDENİZ 5 sea routes calibrated to official weekday/Sunday service headways
+// İZDENİZ 5 sea routes calibrated to winter weekday & Sunday start times/headways
 const FERRY_LINES = [
-  { id: 'KonakBostanli_1_',  dest: 'Konak',                  start: 405, end: 1410, peakGap: 15, offGap: 30, sundayGap: 30, offset: 0,  visibleLen: 260 },
-  { id: 'BostanliAlsancak',  dest: 'Alsancak',               start: 435, end: 1380, peakGap: 20, offGap: 40, sundayGap: 45, offset: 8,  visibleLen: 265 },
-  { id: 'BostanliPasaport',  dest: 'Pasaport',               start: 450, end: 1290, peakGap: 30, offGap: 60, sundayGap: 60, offset: 15, visibleLen: 255 },
-  { id: 'KarsiyakaBostanli', dest: 'Karşıyaka',              start: 465, end: 1320, peakGap: 30, offGap: 45, sundayGap: 45, offset: 22, visibleLen: 270 },
-  { id: 'ferry-car',         dest: 'Üçkuyular (Car Ferry)',  start: 420, end: 1380, peakGap: 30, offGap: 30, sundayGap: 40, offset: 5,  visibleLen: 265 }
+  { id: 'KonakBostanli_1_',  dest: 'Konak',                  start: 440, sundayStart: 460, end: 1370, peakGap: 15, offGap: 30, sundayGap: 30, offset: 0, visibleLen: 260 }, // 07:20 weekday / 07:40 Sun
+  { id: 'BostanliAlsancak',  dest: 'Alsancak',               start: 440, sundayStart: 470, end: 1360, peakGap: 20, offGap: 40, sundayGap: 45, offset: 0, visibleLen: 265 }, // 07:20 weekday / 07:50 Sun
+  { id: 'BostanliPasaport',  dest: 'Pasaport',               start: 440, sundayStart: 480, end: 1290, peakGap: 30, offGap: 60, sundayGap: 60, offset: 0, visibleLen: 255 }, // 07:20 weekday / 08:00 Sun
+  { id: 'KarsiyakaBostanli', dest: 'Karşıyaka',              start: 485, sundayStart: 440, end: 1370, peakGap: 30, offGap: 45, sundayGap: 45, offset: 0, visibleLen: 270 }, // 08:05 weekday / 07:20 Sun
+  { id: 'ferry-car',         dest: 'Üçkuyular (Car Ferry)',  start: 440, sundayStart: 510, end: 1380, peakGap: 20, offGap: 30, sundayGap: 30, offset: 0, visibleLen: 265 }  // 07:20 weekday / 08:30 Sun
 ];
 
 // Vehicle colors
@@ -119,7 +119,9 @@ function buildTramDepartures(isSunday) {
 
 function buildLineArrivals(line, isSunday) {
   const times = [];
-  let t = line.start + line.offset;
+  const firstDeparture = isSunday && line.sundayStart ? line.sundayStart : line.start;
+  let t = firstDeparture + line.offset;
+
   while (t <= line.end) {
     times.push(t);
     if (isSunday) {
