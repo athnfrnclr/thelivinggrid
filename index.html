@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Living Grid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="layer-controls">
+      <label><input type="checkbox" data-layer="Basemap" checked> Basemap</label>
+      <label><input type="checkbox" data-layer="Streets" checked> Streets</label>
+      <label><input type="checkbox" data-layer="Tram_x5F_Route" checked> Tram route</label>
+      <label><input type="checkbox" data-layer="Stops" checked> Stops</label>
+      <label><input type="checkbox" data-layer="Tram_x5F_Points" checked> Trams</label>
+      <label><input type="checkbox" data-layer="Ferry_x5F_Route" checked> Ferries</label>
+      <label><input type="checkbox" data-layer="Traffic_Overlay" checked> Traffic</label>
+      <label><input type="checkbox" data-layer="Pedestrian_Density" checked> Pedestrians</label>
+    </div>
+
+    <button id="play" type="button">⏸ Pause</button>
+  </header>
+
+  <main id="map-wrapper">
+    <!-- Left Editorial Title & Intro -->
+    <section class="hero-card">
+      <h1>The Living Grid</h1>
+      <p>Explore Bostanlı, a coastal neighborhood in İzmir, through an interactive isometric map. Discover how streets, transport networks and public spaces connect, and see how pedestrian activity, traffic and transit flows change throughout the day.</p>
+    </section>
+
+    <!-- bostanli-map.svg is injected into #map -->
+    <div id="map"></div>
+
+    <!-- Right Schedule & Clock Panel -->
+    <aside id="time-panel">
+      <div class="panel-top">
+        <span id="sim-clock">08:15</span>
+        <select id="speed-select" aria-label="Simulation speed">
+          <option value="1">1× Live</option>
+          <option value="20" selected>20× Fast</option>
+          <option value="60">60× Fast</option>
+          <option value="180">180× Fast</option>
+        </select>
+        <label class="day-toggle">
+          <input type="checkbox" id="is-sunday"> Sunday
+        </label>
+      </div>
+
+      <input type="range" id="time-scrubber" min="360" max="1545" value="495" step="0.5" aria-label="Time of day">
+      <div class="scrubber-labels">
+        <span>06:00</span>
+        <span>12:00</span>
+        <span>18:00</span>
+        <span>01:45</span>
+      </div>
+
+      <div class="legend">
+      <div class="legend-item" data-tip="Tram services heading toward Çiğli.">
+        <span class="dot tram-to-cigli"></span> Tram to Çiğli
+      </div>
+      <div class="legend-item" data-tip="Tram services heading toward Alaybey.">
+        <span class="dot tram-to-alaybey"></span> Tram to Alaybey
+      </div>
+      <div class="legend-item" data-tip="Passenger and car ferry routes connecting Bostanlı with other parts of İzmir.">
+        <span class="dot ferry"></span> İZDENİZ Ferry
+      </div>
+      <div class="legend-item" data-tip="Animated street flows showing estimated traffic levels throughout the day.">
+        <span class="traffic-dots"><i></i><i></i><i></i></span> Street Traffic
+      </div>
+      <div class="legend-item" data-tip="Estimated pedestrian activity around transit stops, shopping streets and the waterfront.">
+        <span class="dot ped"></span> Pedestrian Density
+      </div>
+    </div>
+
+      <details class="notes">
+        <summary>How It Works &amp; Data Notes</summary>
+        <p><strong>Schedules:</strong> Tram services are based on published timetables for the Alaybey–Çiğli line. Ferry movements follow standard weekday and Sunday schedules across five routes.</p>
+        <p><strong>Estimates:</strong> Vehicle positions are simulated using timetable data and estimated journey times, not live GPS tracking. Short Orange (Turuncu) and inner Blue (Mavi) ring services are not included.</p>
+        <p>For current schedules, visit <a href="https://www.tramizmir.com" target="_blank" rel="noopener">Tram İzmir</a> and <a href="https://www.izdeniz.com.tr" target="_blank" rel="noopener">İZDENİZ</a>.</p>
+      </details>
+
+      <footer class="panel-footer">
+        <div><strong>Data Source:</strong> OpenStreetMap, Tram İzmir, İZDENİZ, İzmir Open Data Portal</div>
+        <div class="challenge-tag">#30DayMapChallenge 2026 · Day 27: New Tool</div>
+        <div class="challenge-subtext">Map by Atahan Fırıncılar <br> <a href="https://x.com/athnfrnclr" target="_blank" rel="noopener"> @athnfrnclr </a> | <a href="https://www.instagram.com/a3.folio/" target="_blank" rel="noopener"> @a3.folio</a></div>
+      </footer>
+    </aside>
+  </main>
+
+  <div id="tooltip" hidden></div>
+  <script src="script.js"></script>
+</body>
+</html>
